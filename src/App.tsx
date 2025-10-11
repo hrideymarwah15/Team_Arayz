@@ -11,6 +11,7 @@ import { BottomNav } from "@/components/ui/bottom-nav";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
 import Jobs from "./pages/Jobs";
 import Courses from "./pages/Courses";
 import Chat from "./pages/Chat";
@@ -36,6 +37,7 @@ const App = () => (
                 <Route path="/" element={<Landing />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/jobs" element={<Jobs />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/chat" element={<Chat />} />

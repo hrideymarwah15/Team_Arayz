@@ -45,7 +45,7 @@ const Signup = () => {
         title: "Success",
         description: "Account created successfully!",
       });
-      navigate("/profile");
+      navigate("/dashboard");
     } catch (error: any) {
       toast({
         title: "Error",
@@ -65,7 +65,7 @@ const Signup = () => {
         title: "Success",
         description: "Signed in with Google!",
       });
-      navigate("/profile");
+      navigate("/dashboard");
     } catch (error: any) {
       toast({
         title: "Error",

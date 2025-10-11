@@ -107,8 +107,13 @@ const Profile = () => {
 
       toast({
         title: "Success",
-        description: "Profile saved successfully!",
+        description: "Profile saved successfully! Redirecting to dashboard...",
       });
+      
+      // Redirect to dashboard after a short delay
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1500);
     } catch (error: any) {
       console.error("Error saving profile:", error);
       
