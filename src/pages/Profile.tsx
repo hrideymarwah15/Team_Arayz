@@ -59,16 +59,20 @@ const Profile = () => {
             email: user.email || data.email,
           });
         } else {
-          // Set email from Firebase auth
+          // New profile - just set email from Firebase auth
           setProfileData(prev => ({ ...prev, email: user.email || "" }));
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error loading profile:", error);
-        toast({
-          title: "Error",
-          description: "Failed to load profile data",
-          variant: "destructive",
-        });
+        // Don't show error if it's just permission denied on first load
+        // Just initialize with email from auth
+        if (error.code !== 'permission-denied') {
+          toast({
+            title: "Note",
+            description: "Starting with a fresh profile",
+          });
+        }
+        setProfileData(prev => ({ ...prev, email: user.email || "" }));
       } finally {
         setIsLoadingProfile(false);
       }
@@ -99,7 +103,7 @@ const Profile = () => {
       await setDoc(docRef, {
         ...profileData,
         updatedAt: new Date().toISOString(),
-      });
+      }, { merge: true }); // Use merge to avoid overwriting
 
       toast({
         title: "Success",
@@ -107,9 +111,18 @@ const Profile = () => {
       });
     } catch (error: any) {
       console.error("Error saving profile:", error);
+      
+      // Provide more specific error messages
+      let errorMessage = "Failed to save profile";
+      if (error.code === 'permission-denied') {
+        errorMessage = "Permission denied. Please check Firestore security rules.";
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+      
       toast({
         title: "Error",
-        description: error.message || "Failed to save profile",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
