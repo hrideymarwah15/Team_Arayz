@@ -80,27 +80,7 @@ src/
 └── App.tsx         # Main application component
 ```
 
-## 🚢 Deployment
 
-Build the project for production:
-
-```sh
-npm run build
-```
-
-The built files will be in the `dist/` directory.
-
-Deploy to your preferred hosting platform:
-- Vercel
-- Netlify
-- Firebase Hosting
-- GitHub Pages
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
-
-## 📄 License
 
 This project is open source and available under the MIT License.
 
