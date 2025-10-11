@@ -81,19 +81,26 @@ const Chat = () => {
           console.error('Speech recognition error:', event.error);
           setIsRecording(false);
           
+          // Don't show toast for 'aborted' errors (user stopped)
+          if (event.error === 'aborted') return;
+          
           let errorMessage = "Could not recognize speech. Please try again.";
           if (event.error === 'no-speech') {
             errorMessage = "No speech detected. Please speak clearly.";
           } else if (event.error === 'not-allowed') {
             errorMessage = "Microphone access denied. Please enable microphone permissions.";
           } else if (event.error === 'network') {
-            errorMessage = "Network error. Please check your connection.";
+            errorMessage = "Network error. Voice recognition requires internet connection.";
+          } else if (event.error === 'audio-capture') {
+            errorMessage = "No microphone detected. Please check your device.";
           }
           
+          // Only show error toast, not persistent notification
           toast({
             title: "Voice Input Error",
             description: errorMessage,
             variant: "destructive",
+            duration: 3000, // Auto-dismiss after 3 seconds
           });
         };
 
@@ -119,18 +126,43 @@ const Chat = () => {
     if (!recognitionRef.current) {
       toast({
         title: "Not Supported",
-        description: "Speech recognition is not supported in your browser.",
+        description: "Speech recognition is not supported in your browser. Try Chrome or Edge.",
         variant: "destructive",
+        duration: 4000,
       });
       return;
     }
 
     if (isRecording) {
-      recognitionRef.current.stop();
-      setIsRecording(false);
+      try {
+        recognitionRef.current.stop();
+        setIsRecording(false);
+      } catch (error) {
+        console.error("Error stopping recognition:", error);
+        setIsRecording(false);
+      }
     } else {
-      setIsRecording(true);
-      recognitionRef.current.start();
+      try {
+        setIsRecording(true);
+        recognitionRef.current.start();
+      } catch (error: any) {
+        console.error("Error starting recognition:", error);
+        setIsRecording(false);
+        
+        let errorMessage = "Failed to start voice input.";
+        if (error.message?.includes('not-allowed')) {
+          errorMessage = "Microphone access denied. Please allow microphone access in your browser settings.";
+        } else if (error.message?.includes('network')) {
+          errorMessage = "Voice recognition requires internet connection.";
+        }
+        
+        toast({
+          title: "Voice Input Error",
+          description: errorMessage,
+          variant: "destructive",
+          duration: 4000,
+        });
+      }
     }
   };
 
