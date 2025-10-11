@@ -1,0 +1,40 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" rx="115" fill="#0A1628"/>
+  
+  <!-- Network nodes (cyan) -->
+  <circle cx="256" cy="140" r="24" fill="#5EEAD4"/>
+  <circle cx="180" cy="220" r="24" fill="#06B6D4"/>
+  <circle cx="332" cy="220" r="24" fill="#5EEAD4"/>
+  <circle cx="180" cy="372" r="24" fill="#5EEAD4"/>
+  <circle cx="332" cy="372" r="24" fill="#3B82F6"/>
+  
+  <!-- Network lines connecting nodes -->
+  <line x1="256" y1="140" x2="180" y2="220" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="140" x2="332" y2="220" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="300" x2="180" y2="372" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="300" x2="332" y2="372" stroke="#3B82F6" stroke-width="8" stroke-linecap="round"/>
+  
+  <!-- Hard hat / helmet (center) -->
+  <path d="M256 220 C 210 220, 200 250, 200 280 L 312 280 C 312 250, 302 220, 256 220 Z" fill="#06B6D4"/>
+  <ellipse cx="256" cy="280" rx="56" ry="16" fill="#5EEAD4"/>
+  <circle cx="256" cy="235" r="12" fill="#5EEAD4"/>
+  <rect x="248" y="235" width="16" height="45" fill="#06B6D4"/>
+  
+  <!-- Wrench (left) -->
+  <path d="M 140 210 L 155 225 L 145 235 L 130 220 Z M 155 225 L 175 205 Q 185 195, 180 185 L 172 193 Q 168 190, 165 193 L 173 201 Q 163 206, 155 225 Z" fill="#3B82F6"/>
+  
+  <!-- Wrench (right) -->
+  <path d="M 372 210 L 357 225 L 367 235 L 382 220 Z M 357 225 L 337 205 Q 327 195, 332 185 L 340 193 Q 344 190, 347 193 L 339 201 Q 349 206, 357 225 Z" fill="#06B6D4"/>
+  
+  <!-- Chat bubble (right side) -->
+  <rect x="350" y="350" width="80" height="60" rx="12" fill="#5EEAD4"/>
+  <path d="M 370 410 L 380 420 L 385 410 Z" fill="#5EEAD4"/>
+  <circle cx="370" cy="375" r="4" fill="#0A1628"/>
+  <circle cx="390" cy="375" r="4" fill="#0A1628"/>
+  <circle cx="410" cy="375" r="4" fill="#0A1628"/>
+  
+  <!-- Hammer (left bottom) -->
+  <rect x="125" y="355" width="50" height="16" rx="8" fill="#3B82F6" transform="rotate(-45 150 363)"/>
+  <rect x="168" y="340" width="20" height="40" rx="4" fill="#06B6D4" transform="rotate(-45 178 360)"/>
+</svg>
