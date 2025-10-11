@@ -26,8 +26,10 @@ const Chat = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // OpenAI API key from environment variable
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
+  
   const openai = new OpenAI({
-    apiKey: import.meta.env.VITE_OPENAI_API_KEY,
+    apiKey: apiKey || 'dummy-key', // Provide fallback to avoid initialization error
     dangerouslyAllowBrowser: true // Note: In production, use a backend API
   });
 
@@ -41,6 +43,16 @@ const Chat = () => {
 
   const sendMessage = async () => {
     if (!input.trim() || isLoading) return;
+
+    // Check if API key is configured
+    if (!apiKey || apiKey === 'dummy-key') {
+      toast({
+        title: "API Key Missing",
+        description: "Please add your OpenAI API key to the .env file. Create a .env file with VITE_OPENAI_API_KEY=your-key-here",
+        variant: "destructive",
+      });
+      return;
+    }
 
     const userMessage: Message = {
       id: messages.length + 1,
@@ -76,11 +88,24 @@ const Chat = () => {
       };
 
       setMessages([...currentMessages, botMessage]);
-    } catch (error) {
+    } catch (error: any) {
       console.error("OpenAI API Error:", error);
+      
+      let errorMessage = "Failed to get response from AI.";
+      
+      if (error?.status === 401) {
+        errorMessage = "Invalid API key. Please check your OpenAI API key in the .env file.";
+      } else if (error?.status === 429) {
+        errorMessage = "Rate limit exceeded. Please try again later.";
+      } else if (error?.status === 500) {
+        errorMessage = "OpenAI server error. Please try again later.";
+      } else if (error?.message) {
+        errorMessage = error.message;
+      }
+      
       toast({
         title: "Error",
-        description: "Failed to get response. Please check your API key in src/pages/Chat.tsx",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {
