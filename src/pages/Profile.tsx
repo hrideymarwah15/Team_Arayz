@@ -1,21 +1,165 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { User, Mail, Phone, MapPin, Briefcase } from "lucide-react";
+import { User, Mail, Phone, MapPin, Briefcase, LogOut } from "lucide-react";
+import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+
+interface ProfileData {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  skills: string;
+  bio: string;
+}
 
 const Profile = () => {
+  const { user, signOut } = useFirebaseAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [profileData, setProfileData] = useState<ProfileData>({
+    name: "",
+    email: user?.email || "",
+    phone: "",
+    location: "",
+    skills: "",
+    bio: "",
+  });
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    // Load profile data from Firestore
+    const loadProfile = async () => {
+      setIsLoading(true);
+      try {
+        const docRef = doc(db, "profiles", user.uid);
+        const docSnap = await getDoc(docRef);
+        
+        if (docSnap.exists()) {
+          const data = docSnap.data() as ProfileData;
+          setProfileData({
+            ...data,
+            email: user.email || data.email,
+          });
+        } else {
+          // Set email from Firebase auth
+          setProfileData(prev => ({ ...prev, email: user.email || "" }));
+        }
+      } catch (error) {
+        console.error("Error loading profile:", error);
+        toast({
+          title: "Error",
+          description: "Failed to load profile data",
+          variant: "destructive",
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadProfile();
+  }, [user, navigate, toast]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setProfileData(prev => ({ ...prev, [id]: value }));
+  };
+
+  const handleSaveProfile = async () => {
+    if (!user) {
+      toast({
+        title: "Error",
+        description: "You must be logged in to save your profile",
+        variant: "destructive",
+      });
+      navigate("/login");
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const docRef = doc(db, "profiles", user.uid);
+      await setDoc(docRef, {
+        ...profileData,
+        updatedAt: new Date().toISOString(),
+      });
+
+      toast({
+        title: "Success",
+        description: "Profile saved successfully!",
+      });
+    } catch (error: any) {
+      console.error("Error saving profile:", error);
+      toast({
+        title: "Error",
+        description: error.message || "Failed to save profile",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      toast({
+        title: "Signed out",
+        description: "You have been signed out successfully",
+      });
+      navigate("/");
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to sign out",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading profile...</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4">
       <div className="container mx-auto max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-8 flex items-center justify-between"
         >
-          <h1 className="text-4xl font-bold gradient-text mb-2">Your Profile</h1>
-          <p className="text-muted-foreground">Update your information</p>
+          <div>
+            <h1 className="text-4xl font-bold gradient-text mb-2">Your Profile</h1>
+            <p className="text-muted-foreground">Update your information</p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={handleSignOut}
+            className="glass-panel border-primary/30 neon-glow-hover"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Sign Out
+          </Button>
         </motion.div>
 
         <motion.div
@@ -49,6 +193,9 @@ const Profile = () => {
               <Input
                 id="name"
                 placeholder="Enter your name"
+                value={profileData.name}
+                onChange={handleInputChange}
+                disabled={isSaving}
                 className="glass-panel border-primary/30 neon-glow-hover h-12"
               />
             </div>
@@ -62,7 +209,10 @@ const Profile = () => {
                 id="email"
                 type="email"
                 placeholder="your@email.com"
-                className="glass-panel border-primary/30 neon-glow-hover h-12"
+                value={profileData.email}
+                onChange={handleInputChange}
+                disabled={true}
+                className="glass-panel border-primary/30 neon-glow-hover h-12 opacity-70"
               />
             </div>
 
@@ -75,6 +225,9 @@ const Profile = () => {
                 id="phone"
                 type="tel"
                 placeholder="+91 98765 43210"
+                value={profileData.phone}
+                onChange={handleInputChange}
+                disabled={isSaving}
                 className="glass-panel border-primary/30 neon-glow-hover h-12"
               />
             </div>
@@ -87,6 +240,9 @@ const Profile = () => {
               <Input
                 id="location"
                 placeholder="City, State"
+                value={profileData.location}
+                onChange={handleInputChange}
+                disabled={isSaving}
                 className="glass-panel border-primary/30 neon-glow-hover h-12"
               />
             </div>
@@ -99,6 +255,9 @@ const Profile = () => {
               <Input
                 id="skills"
                 placeholder="e.g., Electrical, Plumbing, Carpentry"
+                value={profileData.skills}
+                onChange={handleInputChange}
+                disabled={isSaving}
                 className="glass-panel border-primary/30 neon-glow-hover h-12"
               />
             </div>
@@ -110,13 +269,20 @@ const Profile = () => {
               <Textarea
                 id="bio"
                 placeholder="Tell us about your experience..."
+                value={profileData.bio}
+                onChange={handleInputChange}
+                disabled={isSaving}
                 className="glass-panel border-primary/30 neon-glow-hover min-h-32"
               />
             </div>
           </div>
 
-          <Button className="w-full h-14 text-lg bg-gradient-to-r from-primary to-accent neon-glow-hover">
-            Save Profile
+          <Button 
+            onClick={handleSaveProfile}
+            disabled={isSaving}
+            className="w-full h-14 text-lg bg-gradient-to-r from-primary to-accent neon-glow-hover"
+          >
+            {isSaving ? "Saving..." : "Save Profile"}
           </Button>
         </motion.div>
       </div>
