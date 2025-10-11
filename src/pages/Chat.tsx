@@ -25,9 +25,9 @@ const Chat = () => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // TODO: Replace with your OpenAI API key
+  // OpenAI API key from environment variable
   const openai = new OpenAI({
-    apiKey: "sk-YOUR_OPENAI_API_KEY_HERE",
+    apiKey: import.meta.env.VITE_OPENAI_API_KEY,
     dangerouslyAllowBrowser: true // Note: In production, use a backend API
   });
 
