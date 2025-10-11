@@ -17,7 +17,7 @@ const Chat = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "Hi! I'm your AI career advisor powered by ChatGPT. How can I help you today?",
+      text: "Hi! I'm your AI career advisor. How can I help you today?",
       sender: "bot",
     },
   ]);

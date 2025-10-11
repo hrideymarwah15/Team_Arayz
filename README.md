@@ -1,73 +1,113 @@
-# Welcome to your Lovable project
+# SkillConnect - Empowering Blue Collar Workers
 
-## Project info
+A comprehensive platform designed to empower blue collar workers through education, mentorship, and career opportunities.
 
-**URL**: https://lovable.dev/projects/3c011d49-9f39-4112-adbf-c0cf91d48363
+## 🚀 Features
 
-## How can I edit this code?
+- **AI Career Advisor**: Get instant guidance and career advice
+- **Micro Courses**: Learn new skills at your own pace
+- **Mentor Network**: Connect with industry experts for guidance
+- **Video Sessions**: Join live mentorship calls
+- **Job Board**: Explore employment opportunities
+- **Community**: Connect and network with peers
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/3c011d49-9f39-4112-adbf-c0cf91d48363) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
+## 🛠️ Technologies
 
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **Vite** - Fast build tool and dev server
+- **React 18+** - UI framework
+- **TypeScript** - Type-safe code
+- **Tailwind CSS** - Utility-first styling
+- **Shadcn/ui** - Beautiful component library
+- **Firebase** - Authentication and database
+- **Daily.co** - Video conferencing
+- **OpenAI** - AI chatbot functionality
 
-## How can I deploy this project?
+## 📋 Prerequisites
 
-Simply open [Lovable](https://lovable.dev/projects/3c011d49-9f39-4112-adbf-c0cf91d48363) and click on Share -> Publish.
+- Node.js 18+ and npm installed
+- Firebase account and project setup
+- OpenAI API key (for AI chatbot)
 
-## Can I connect a custom domain to my Lovable project?
+## 🔧 Installation
 
-Yes, you can!
+```sh
+# Clone the repository
+git clone https://github.com/hrideymarwah15/Team_Arayz.git
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+# Navigate to project directory
+cd Team_Arayz
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# Install dependencies
+npm install
+
+# Create .env file with your API keys
+# See .env.example for required variables
+
+# Start development server
+npm run dev
+```
+
+## 🔑 Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_OPENAI_API_KEY=your-openai-api-key
+```
+
+Firebase configuration is in `src/lib/firebase.ts`.
+
+## 🔥 Firebase Setup
+
+1. Create a Firebase project at https://console.firebase.google.com/
+2. Enable Authentication (Email/Password and Google providers)
+3. Enable Firestore Database
+4. Update security rules (see `firestore.rules`)
+5. Update Firebase config in `src/lib/firebase.ts`
+
+For detailed instructions, see [FIREBASE_SETUP.md](./FIREBASE_SETUP.md)
+
+## 📁 Project Structure
+
+```
+src/
+├── components/     # Reusable UI components
+├── hooks/          # Custom React hooks
+├── lib/            # Utilities and configurations
+├── pages/          # Application pages/routes
+└── App.tsx         # Main application component
+```
+
+## 🚢 Deployment
+
+Build the project for production:
+
+```sh
+npm run build
+```
+
+The built files will be in the `dist/` directory.
+
+Deploy to your preferred hosting platform:
+- Vercel
+- Netlify
+- Firebase Hosting
+- GitHub Pages
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 👨‍💻 Development
+
+Developed with ❤️ using GitHub Copilot
+
+---
+
+For questions or support, please open an issue on GitHub.
