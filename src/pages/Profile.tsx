@@ -134,7 +134,25 @@ const Profile = () => {
     }
   };
 
-  if (authLoading || isLoadingProfile) {
+  // Show loading only while auth is being determined
+  if (authLoading) {
+    return (
+      <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If auth loaded but no user, redirect will happen in useEffect
+  if (!user) {
+    return null;
+  }
+
+  // Show loading while fetching profile data
+  if (isLoadingProfile) {
     return (
       <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4 flex items-center justify-center">
         <div className="text-center">
