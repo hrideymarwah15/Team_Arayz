@@ -21,14 +21,14 @@ interface ProfileData {
 }
 
 const Profile = () => {
-  const { user, signOut } = useFirebaseAuth();
+  const { user, loading: authLoading, signOut } = useFirebaseAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingProfile, setIsLoadingProfile] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [profileData, setProfileData] = useState<ProfileData>({
     name: "",
-    email: user?.email || "",
+    email: "",
     phone: "",
     location: "",
     skills: "",
@@ -36,6 +36,10 @@ const Profile = () => {
   });
 
   useEffect(() => {
+    // Wait for auth to finish loading
+    if (authLoading) return;
+
+    // Redirect if not authenticated
     if (!user) {
       navigate("/login");
       return;
@@ -43,7 +47,7 @@ const Profile = () => {
 
     // Load profile data from Firestore
     const loadProfile = async () => {
-      setIsLoading(true);
+      setIsLoadingProfile(true);
       try {
         const docRef = doc(db, "profiles", user.uid);
         const docSnap = await getDoc(docRef);
@@ -66,12 +70,12 @@ const Profile = () => {
           variant: "destructive",
         });
       } finally {
-        setIsLoading(false);
+        setIsLoadingProfile(false);
       }
     };
 
     loadProfile();
-  }, [user, navigate, toast]);
+  }, [user, authLoading, navigate, toast]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -130,7 +134,7 @@ const Profile = () => {
     }
   };
 
-  if (isLoading) {
+  if (authLoading || isLoadingProfile) {
     return (
       <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4 flex items-center justify-center">
         <div className="text-center">
@@ -140,6 +144,7 @@ const Profile = () => {
       </div>
     );
   }
+
   return (
     <div className="min-h-screen pt-20 pb-24 md:pb-8 px-4">
       <div className="container mx-auto max-w-3xl">
