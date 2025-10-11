@@ -87,7 +87,7 @@ export const Header = () => {
             aria-label="SkillConnect home"
           >
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-primary via-accent to-primary animate-pulse neon-glow" />
-            <span className="text-lg sm:text-xl font-bold gradient-text hidden xs:block">SkillConnect</span>
+            <span className="text-lg sm:text-xl font-bold gradient-text">SkillConnect</span>
           </button>
         </div>
 
