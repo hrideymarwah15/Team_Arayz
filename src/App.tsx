@@ -11,12 +11,13 @@ import { BottomNav } from "@/components/ui/bottom-nav";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import ProfileSetup from "./pages/ProfileSetup";
 import Dashboard from "./pages/Dashboard";
 import Jobs from "./pages/Jobs";
 import Courses from "./pages/Courses";
 import Chat from "./pages/Chat";
 import Profile from "./pages/Profile";
-import Community from "./pages/Community";
+import CommunityEnhanced from "./pages/CommunityEnhanced";
 import Schedule from "./pages/Schedule";
 import MentorVideo from "./pages/MentorVideo";
 import NotFound from "./pages/NotFound";
@@ -37,12 +38,13 @@ const App = () => (
                 <Route path="/" element={<Landing />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
+                <Route path="/profile-setup" element={<ProfileSetup />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/jobs" element={<Jobs />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/chat" element={<Chat />} />
                 <Route path="/profile" element={<Profile />} />
-                <Route path="/community" element={<Community />} />
+                <Route path="/community" element={<CommunityEnhanced />} />
                 <Route path="/schedule" element={<Schedule />} />
                 <Route path="/video-session" element={<MentorVideo />} />
                 <Route path="*" element={<NotFound />} />

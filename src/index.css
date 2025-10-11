@@ -124,6 +124,20 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground font-sora antialiased;
   }
+
+  /* Accessibility: Focus outlines */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Better touch targets for mobile */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply min-h-[44px] sm:min-h-[40px];
+  }
 }
 
 @layer utilities {

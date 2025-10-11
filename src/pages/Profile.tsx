@@ -1,15 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { User, Mail, Phone, MapPin, Briefcase, LogOut } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { User, Mail, Phone, MapPin, Briefcase, LogOut, Camera, Upload } from "lucide-react";
 import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { db, storage } from "@/lib/firebase";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 interface ProfileData {
   name: string;
@@ -18,14 +21,17 @@ interface ProfileData {
   location: string;
   skills: string;
   bio: string;
+  photoURL?: string;
 }
 
 const Profile = () => {
   const { user, loading: authLoading, signOut } = useFirebaseAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [isLoadingProfile, setIsLoadingProfile] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [profileData, setProfileData] = useState<ProfileData>({
     name: "",
     email: "",
@@ -33,6 +39,7 @@ const Profile = () => {
     location: "",
     skills: "",
     bio: "",
+    photoURL: "",
   });
 
   useEffect(() => {

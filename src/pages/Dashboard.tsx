@@ -77,12 +77,12 @@ const Dashboard = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-2">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold gradient-text mb-2">
             Welcome back{user?.email ? `, ${user.email.split('@')[0]}` : ''}!
           </h1>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-base sm:text-lg">
             Your learning journey continues here
           </p>
         </motion.div>
@@ -92,16 +92,16 @@ const Dashboard = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8"
         >
           {stats.map((stat, index) => (
             <Card key={index} className="glass-panel neon-glow-hover">
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <stat.icon className="h-8 w-8 text-primary" />
-                  <span className="text-2xl font-bold gradient-text">{stat.value}</span>
+                  <stat.icon className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+                  <span className="text-xl sm:text-2xl font-bold gradient-text">{stat.value}</span>
                 </div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
               </CardContent>
             </Card>
           ))}
@@ -113,8 +113,8 @@ const Dashboard = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <h2 className="text-2xl font-bold mb-6">Quick Actions</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Quick Actions</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {quickActions.map((action, index) => (
               <motion.div
                 key={index}
@@ -123,19 +123,19 @@ const Dashboard = () => {
                 transition={{ delay: 0.3 + index * 0.05 }}
               >
                 <Card 
-                  className="glass-panel neon-glow-hover cursor-pointer h-full hover:scale-105 transition-transform"
+                  className="glass-panel neon-glow-hover cursor-pointer h-full hover:scale-105 transition-transform active:scale-95"
                   onClick={() => navigate(action.path)}
                 >
-                  <CardHeader>
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${action.color} flex items-center justify-center mb-4 neon-glow`}>
-                      <action.icon className="h-8 w-8 text-white" />
+                  <CardHeader className="p-4 sm:p-6">
+                    <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${action.color} flex items-center justify-center mb-3 sm:mb-4 neon-glow`}>
+                      <action.icon className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                     </div>
-                    <CardTitle className="text-xl">{action.title}</CardTitle>
-                    <CardDescription className="text-base">
+                    <CardTitle className="text-lg sm:text-xl">{action.title}</CardTitle>
+                    <CardDescription className="text-sm sm:text-base">
                       {action.description}
                     </CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="p-4 sm:p-6 pt-0">
                     <Button 
                       variant="ghost" 
                       className="w-full"
