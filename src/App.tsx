@@ -9,6 +9,7 @@ import { FirebaseAuthProvider } from "@/hooks/use-firebase-auth";
 import { Header } from "@/components/layout/header";
 import { BottomNav } from "@/components/ui/bottom-nav";
 import Landing from "./pages/Landing";
+import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Jobs from "./pages/Jobs";
 import Courses from "./pages/Courses";
@@ -33,6 +34,7 @@ const App = () => (
               <Header />
               <Routes>
                 <Route path="/" element={<Landing />} />
+                <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route path="/jobs" element={<Jobs />} />
                 <Route path="/courses" element={<Courses />} />
